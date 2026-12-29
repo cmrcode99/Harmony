@@ -1,0 +1,19 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "worktreeSubmodules": "none",
+  "scripts": [
+    {
+      "name": "Check (Unit + Release)",
+      "command": "make check",
+      "icon": "test",
+      "runOnWorktreeCreate": false
+    },
+    {
+      "name": "Stage Build (Isolated)",
+      "command": "./build.sh --stage-only \"${TMPDIR:-/tmp}/Harmony-stage.app\"",
+      "icon": "build",
+      "runOnWorktreeCreate": false
+    }
+  ]
+}
